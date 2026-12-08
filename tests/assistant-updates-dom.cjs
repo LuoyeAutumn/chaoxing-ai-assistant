@@ -65,7 +65,7 @@ function fixture(initial={},strict=false,options={}){
  await test('正式发行版优先：旧Raw缓存不宣布最新，不再读取main分支',async()=>{
   const f=fixture({cx_assistant_update:{status:'verified',version:'1.34.2',checkedAt:Date.now(),attemptedAt:Date.now()}});try{
    assert(!/已是最新|暂无新版/.test(f.s.getElementById('update-status').textContent));
-   const p=f.api.checkAssistantUpdates();assert.equal(f.requests.length,1);const url=new URL(f.requests[0].url);assert.equal(url.origin,'https://api.github.com');assert.equal(url.pathname,'/repos/zhu-hailin/chaoxing-ai-assistant/releases/latest');assert(url.searchParams.has('_cx_update'));
+   const p=f.api.checkAssistantUpdates();assert.equal(f.requests.length,1);const url=new URL(f.requests[0].url);assert.equal(url.origin,'https://api.github.com');assert.equal(url.pathname,'/repos/LuoyeAutumn/chaoxing-ai-assistant/releases/latest');assert(url.searchParams.has('_cx_update'));
    f.reply(0,release());await delay();assert.equal(f.requests.length,2);assert(!f.requests.some(r=>new URL(r.url).pathname.includes('/main/')));f.reply(1,script());await p;
    assert.equal(f.storage.get('cx_assistant_update').source,'github-release-v1');assert.match(f.s.getElementById('update-status').textContent,/当前版本 v1\.34\.3.*最新发行版 v1\.35.*上次检查/);
   }finally{f.close();}

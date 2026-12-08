@@ -171,4 +171,4 @@
             focus: focus === true
         };
     }
-    const PROJECT_GITHUB_URL = 'https://github.com/zhu-hailin/chaoxing-ai-assistant';
+    const PROJECT_GITHUB_URL = 'https://github.com/LuoyeAutumn/chaoxing-ai-assistant';

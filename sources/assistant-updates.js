@@ -1,5 +1,5 @@
     const ASSISTANT_UPDATE_KEY = 'cx_assistant_update';
-    const ASSISTANT_UPDATE_SOURCE = 'https://api.github.com/repos/zhu-hailin/chaoxing-ai-assistant/releases/latest';
+    const ASSISTANT_UPDATE_SOURCE = 'https://api.github.com/repos/LuoyeAutumn/chaoxing-ai-assistant/releases/latest';
     const ASSISTANT_UPDATE_CACHE_SOURCE = 'github-release-v1';
     const assistantUpdateOpen = window.open.bind(window);
     let assistantUpdatePending = null, assistantUpdateAbort = null;
@@ -36,7 +36,7 @@
     }
     function assistantUpdateDownloadURL(version) {
         if (!assistantVersionParts(version)) return '';
-        return `https://raw.githubusercontent.com/zhu-hailin/chaoxing-ai-assistant/v${String(version).replace(/^v/,'')}/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js`;
+        return `https://raw.githubusercontent.com/LuoyeAutumn/chaoxing-ai-assistant/v${String(version).replace(/^v/,'')}/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js`;
     }
     function assistantUpdateScriptVersion(script) {
         const header = typeof script === 'string' && /^\/\/ ==UserScript==\r?\n([\s\S]{1,16000}?)^\/\/ ==\/UserScript==/m.exec(script);
