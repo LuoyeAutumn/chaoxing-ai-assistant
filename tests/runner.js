@@ -82,7 +82,7 @@
                 q.querySelector('input[type=hidden]').value = [...q.querySelectorAll('li[aria-checked=true]')].map(x=>x.querySelector('.num_option').getAttribute('data')).join(',');
             }, 50);
         });
-        const script = d.createElement('script'); script.textContent = unpublished ? instrumented.replace("const PROJECT_GITHUB_URL = 'https://github.com/zhu-hailin/chaoxing-ai-assistant';", "const PROJECT_GITHUB_URL = '';") : instrumented; d.body.append(script);
+        const script = d.createElement('script'); script.textContent = unpublished ? instrumented.replace("const PROJECT_GITHUB_URL = 'https://github.com/LuoyeAutumn/chaoxing-ai-assistant';", "const PROJECT_GITHUB_URL = '';") : instrumented; d.body.append(script);
         w.testAPI.initQuizAssistant();
         return {frame,w,d,storage,requests,catalogClicks,api:w.testAPI,get clicks(){return clicks},get submits(){return submits},set mode(v){requestMode=v},remove(){if(!preview){w.dispatchEvent(new w.Event('pagehide'));frame.remove();ancestor?.remove();}},respond(body = {choices:[{finish_reason:'stop',message:{content:JSON.stringify({answers})}}]},status=200){const req=requests.shift();assert(req,'没有等待中的请求');req.onload({status,responseText:JSON.stringify(body)});}};
     }
@@ -138,7 +138,7 @@
         assert(s.getElementById('about').textContent.includes('Chaoxing AI Assistant'),'英文名缺失');
         s.getElementById('about-close').click();assert(s.getElementById('about').hidden,'无法收起');
         let opened=[];f.w.open=(...args)=>opened.push(args);s.getElementById('github').click();
-        assert(opened.length===1 && opened[0][0]==='https://github.com/zhu-hailin/chaoxing-ai-assistant' && opened[0][2]==='noopener,noreferrer','GitHub 链接错误');
+        assert(opened.length===1 && opened[0][0]==='https://github.com/LuoyeAutumn/chaoxing-ai-assistant' && opened[0][2]==='noopener,noreferrer','GitHub 链接错误');
         assert(!f.requests.length,'项目介绍不应请求模型');f.remove();
         const fallback=await fixture({unpublished:true});const other=fallback.d.getElementById('cx-ai-study-root').shadowRoot;let count=0;fallback.w.open=()=>count++;
         other.getElementById('github').click();assert(count===0 && !other.getElementById('about').hidden && other.getElementById('github-note').textContent.includes('尚未创建'),'未发布降级错误');fallback.remove();

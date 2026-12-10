@@ -7,7 +7,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 # 正式发布版本；每次升级增加 0.01。
-VERSION = '1.34.5'
+VERSION = '1.34.6'
 
 def bundled_logo_icons():
     directory = ROOT / 'assets'
@@ -134,7 +134,7 @@ template = template.replace('__PANEL_LOGO_ICON__', icons['metadata'])
 intro = (ROOT / 'sources/project-intro.html').read_text(encoding='utf-8')
 
 core = re.sub(r'(?m)^// @version\s+[^\r\n]+', f'// @version      {VERSION}', core)
-core = re.sub(r'(?m)^// @author\s+[^\r\n]+', '// @author       Hailin', core)
+core = re.sub(r'(?m)^// @author\s+[^\r\n]+', '// @author       LuoyeAutumn; font decoding by wyn665817', core)
 core = re.sub(r"version: '[0-9.]+'", f"version: '{VERSION}'", core)
 core = re.sub(r"const ASSISTANT_VERSION = '[0-9.]+'", f"const ASSISTANT_VERSION = '{VERSION}'", core)
 template = re.sub(r'学习通AI助手 v[0-9.]+', f'学习通AI助手 v{VERSION}', template)
@@ -163,3 +163,4 @@ try:
 finally:
     if temporary is not None:
         temporary.unlink(missing_ok=True)
+

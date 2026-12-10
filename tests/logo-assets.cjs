@@ -82,7 +82,7 @@ test('Metadata uses no external font resource, require or resource-text grant', 
     const line = new RegExp('^// @' + name + '\\s+(\\S+)\\s*$', 'm').exec(source);
     assert(line, 'Missing update/install metadata: ' + name);
     if (name === 'namespace') assert.equal(line[1], 'local.chaoxing.quiz');
-    else assert.match(line[1], /^https:\/\/raw\.githubusercontent\.com\/zhu-hailin\/chaoxing-ai-assistant\/main\/.+\.user\.js$/);
+    else assert.match(line[1], /^https:\/\/raw\.githubusercontent\.com\/LuoyeAutumn\/chaoxing-ai-assistant\/main\/.+\.user\.js$/);
   }
 });
 test('Floating button stays 44px, transparent and draggable markup stays intact', () => {

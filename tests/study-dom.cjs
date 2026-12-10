@@ -18,7 +18,7 @@ function fixture(type, url = 'https://mooc1.chaoxing.com/mycourse/studentstudy?c
     w.GM_setValue = () => {};
     w.GM_getResourceText = () => '{}';
     w.GM_xmlhttpRequest = request => {
-        if (request.method === 'GET' && request.anonymous === true && request.url.startsWith('https://raw.githubusercontent.com/zhu-hailin/chaoxing-ai-assistant/')) {
+        if (request.method === 'GET' && request.anonymous === true && request.url.startsWith('https://raw.githubusercontent.com/LuoyeAutumn/chaoxing-ai-assistant/')) {
             updateRequests.push(request);queueMicrotask(()=>request.onload({status:200,responseText:source}));
         } else requests.push(request);
         return {abort(){request.onabort?.();}};
