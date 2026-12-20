@@ -63,5 +63,18 @@
     "runtimeBytes": 834,
     "processing": "None. The official BigModel platform Z mark replaces the Qingyan chat-app favicon.",
     "processedAt": "2026-11-15"
+  },
+  {
+    "provider": "ordivero",
+    "officialPage": "https://platform.ordivero.com/",
+    "sourceURL": "https://platform.ordivero.com/favicon-v3.ico",
+    "retrievedAt": "2026-12-21",
+    "originalFile": "ordivero-favicon-128.png",
+    "originalSHA256": "f7f7c42020f002cef64a7c72130430404efc0b7b8c7dc9d0c602008ad392bbe3",
+    "runtimeFile": "ordivero.png",
+    "runtimeSHA256": "a3c1822b6f0255e911573f489e2f935ab1819d19e10039e3bf8d044f393ad1c1",
+    "runtimeBytes": 6201,
+    "processing": "Extracted the 128 px PNG frame from the official favicon ICO; RGBA LANCZOS resize to 80x80; PNG optimize; colors unchanged.",
+    "processedAt": "2026-12-21"
   }
 ]

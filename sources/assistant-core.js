@@ -46,6 +46,7 @@
 // @connect      api.siliconflow.cn
 // @connect      api.xiaomimimo.com
 // @connect      openrouter.ai
+// @connect      api.ordivero.com
 // @connect      raw.githubusercontent.com
 // @connect      api.github.com
 // @connect      self

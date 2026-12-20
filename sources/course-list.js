@@ -1,6 +1,8 @@
     // Personal course list: read native cards in their own iframe; private GM records carry snapshots.
     const COURSE_LIST_CHANNEL='cx-ai-course-list-v1',COURSE_LIST_PREFIX='cx_course_list:',COURSE_LIST_CONNECT_TTL=15000;
     let courseListParent=null,courseListChild=null,courseListBinding=null,courseListClosed=false;
+    // 课程列表 iframe 可能先经过 mooc1-x 再在页面内跳转到 mooc2-ans，referrer 不再是个人空间，改用父页握手确认来源。
+    let courseListParentOrigin='';
     function courseListConnection(status,reason='') {
         const root=document.documentElement;if(!root)return;
         if(root.dataset.cxCourseListConnection===status&&root.dataset.cxCourseListReason===reason)return;
@@ -11,8 +13,17 @@
         const url=pageURL(doc);
         return Boolean(url?.origin==='https://i.chaoxing.com'&&url.pathname==='/base'&&doc.defaultView===doc.defaultView.top);
     }
+    // 个人空间的课程列表 iframe 会先声明为 mooc1-x 等课程服务器，再跳转到 mooc2-ans，声明地址与实际文档地址不同。
     function isCourseListFrameURL(url) {
-        return Boolean(url?.origin===COURSE_HOME_ORIGIN&&['/visit/interaction','/mooc2-ans/visit/interaction'].includes(url.pathname));
+        return Boolean(url?.protocol==='https:'&&!url.username&&!url.password
+            &&(url.origin===COURSE_HOME_ORIGIN||isCourseStudyHost(url.hostname))
+            &&['/visit/interaction','/mooc2-ans/visit/interaction'].includes(url.pathname));
+    }
+    function isCourseListOrigin(origin) {
+        return origin===COURSE_HOME_ORIGIN||isCourseStudyOrigin(origin);
+    }
+    function courseListURL(value) {
+        try{return new URL(value);}catch{return null;}
     }
     function courseListItemSelectable(item) {
         return Boolean(item&&!item.ended&&Number.isSafeInteger(item.total)&&item.total>0);
@@ -64,7 +75,8 @@
     }
     function courseListSnapshot() {return courseListParentCurrent()?courseListParent.snapshot:null;}
     function decodeCourseListSnapshot(state,data) {
-        if(!data||data.id!==state.id||!courseHomeUUID(data.documentId)||data.url!==state.url
+        // 声明地址与实际文档地址可能因跳转不同，只要求两者都是课程列表框架地址。
+        if(!data||data.id!==state.id||!courseHomeUUID(data.documentId)||!isCourseListFrameURL(courseListURL(data.url))
             ||!Number.isSafeInteger(data.revision)||data.revision<1||typeof data.ready!=='boolean'
             ||!Array.isArray(data.items)||data.items.length>2000)return null;
         const items=[],seen=new Set();
@@ -92,7 +104,7 @@
         if(courseListParentCurrent()&&!reconnect)return;
         closeCourseListParent();
         const startedAt=previous?.startedAt||Date.now(),attempt=previous?previous.attempt+1:1;
-        const state=courseListParent={doc,frame,url:url.href,id:crypto.randomUUID(),listeners:[],snapshot:null,failed:false,startedAt,attempt,until:Math.min(Date.now()+COURSE_LIST_CONNECT_TTL,startedAt+45000)};
+        const state=courseListParent={doc,frame,url:url.href,origins:new Set([url.origin,COURSE_HOME_ORIGIN]),id:crypto.randomUUID(),listeners:[],snapshot:null,failed:false,startedAt,attempt,until:Math.min(Date.now()+COURSE_LIST_CONNECT_TTL,startedAt+45000)};
         courseListConnection('connecting','正在连接课程列表');
         courseHomeTab().then(tab=>{
             if(!courseListParentCurrent(state))return;
@@ -126,7 +138,8 @@
                 if(Date.now()>state.until){
                     retryCourseListBridge(state);return;
                 }
-                frame.contentWindow?.postMessage({channel:COURSE_LIST_CHANNEL,id:state.id},COURSE_HOME_ORIGIN);
+                // 实际文档可能已从声明地址跳转到其他课程服务器，向已知来源逐个投递。
+                for(const origin of state.origins)frame.contentWindow?.postMessage({channel:COURSE_LIST_CHANNEL,id:state.id},origin);
             };
             state.timer=setInterval(state.send,500);state.send();
         }).catch(()=>{
@@ -178,12 +191,11 @@
                 // Storage changes and message delivery have no shared ordering. Read after awaiting the tab,
                 // preferring a private change value received since the listener was installed.
                 const request=binding.changed?binding.request:get(key,null);
-                let parentOrigin;try{parentOrigin=new URL(document.referrer).origin;}catch{}
                 const reason=!request?'等待私有连接记录同步':request.id!==id?'连接记录身份不一致'
                     :!Number.isFinite(request.until)||request.until<Date.now()?'连接记录已过期'
                     :!courseHomeUUID(request.tabId)||!courseHomeUUID(tab.cxCourseTabId)||request.tabId!==tab.cxCourseTabId?'标签页身份尚未同步'
-                    :request.url!==pageURL(document).href?'课程列表地址已变化'
-                    :parentOrigin!=='https://i.chaoxing.com'?'父页面来源不匹配':'';
+                    :!isCourseListFrameURL(courseListURL(request.url))||!isCourseListFrameURL(pageURL(document))?'课程列表地址已变化'
+                    :courseListParentOrigin!=='https://i.chaoxing.com'?'父页面来源不匹配':'';
                 if(reason){courseListConnection('connecting',reason);return;}
                 binding.close();attachCourseListChild(id);
             }catch {if(courseListBinding===binding)courseListConnection('connecting','标签页身份读取失败');}
@@ -251,23 +263,29 @@
             };
         }
         let parentOrigin;try{parentOrigin=new URL(document.referrer).origin;}catch{}
-        setAssistantControlDisabled(host.shadowRoot.querySelector('button'),courseListClosed||window===window.top||parentOrigin!=='https://i.chaoxing.com','请从个人空间课程列表打开助手');
+        // 父页握手成功或 referrer 仍是个人空间时才启用入口，避免被其他站点嵌入时误开界面。
+        setAssistantControlDisabled(host.shadowRoot.querySelector('button'),courseListClosed||window===window.top||(courseListParentOrigin!=='https://i.chaoxing.com'&&parentOrigin!=='https://i.chaoxing.com'),'请从个人空间课程列表打开助手');
         if(native.nextElementSibling!==host)native.after(host);
     }
     function initCourseListTransport() {
         if(!isCourseListPage()&&!isCourseListFrameURL(pageURL(document)))return;
         window.addEventListener('message',event=>{
             if(event.data?.channel!==COURSE_LIST_CHANNEL)return;
-            if(isCourseListPage()&&['open-panel','list-ready'].includes(event.data.kind)&&event.origin===COURSE_HOME_ORIGIN&&!courseListClosed) {
+            if(isCourseListPage()&&['open-panel','list-ready'].includes(event.data.kind)&&isCourseListOrigin(event.origin)&&!courseListClosed) {
                 const frame=document.getElementById('frame_content');let url;
                 try{url=new URL(frame?.getAttribute('src'),document.baseURI);}catch{}
                 if(!frame?.isConnected||event.source!==frame.contentWindow||!isCourseListFrameURL(url))return;
                 if(!courseListParentCurrent()||courseListParent.failed)mountCourseListBridge(document,true);
-                else courseListParent.send?.();
+                else {courseListParent.origins.add(event.origin);courseListParent.send?.();}
                 if(event.data.kind==='open-panel')controller?.openPanel('chapters');return;
             }
-            if(event.data?.channel===COURSE_LIST_CHANNEL&&event.origin==='https://i.chaoxing.com'&&(event.source===window.parent||event.source===null))
+            if(event.data?.channel===COURSE_LIST_CHANNEL&&event.origin==='https://i.chaoxing.com'&&(event.source===window.parent||event.source===null)) {
+                // 父页握手成功即代表来源可信；随后刷新入口可用状态，不再依赖可能被跳转改写的 referrer。
+                const first=courseListParentOrigin!=='https://i.chaoxing.com';
+                courseListParentOrigin=event.origin;
+                if(first)mountCourseListEntry();
                 bindCourseListChild(event.data.id);
+            }
         });
         if(isCourseListPage()) {
             document.addEventListener('load',event=>{
@@ -279,8 +297,8 @@
         } else if(window!==window.top) {
             const announce=()=>{
                 if(courseListClosed||!document.body)return;
-                let parentOrigin;try{parentOrigin=new URL(document.referrer).origin;}catch{}
-                if(parentOrigin==='https://i.chaoxing.com')window.parent.postMessage({channel:COURSE_LIST_CHANNEL,kind:'list-ready'},parentOrigin);
+                // 只发通道就绪通知，不携带数据；父页会核对消息来源和当前 iframe 窗口。
+                window.parent.postMessage({channel:COURSE_LIST_CHANNEL,kind:'list-ready'},'https://i.chaoxing.com');
             };
             if(document.body)announce();else document.addEventListener('DOMContentLoaded',announce,{once:true});
         }

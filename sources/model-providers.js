@@ -1,6 +1,7 @@
     // 只预置平台地址和标识；具体型号由接口返回或用户保存，不内置型号与型号能力。
     const KEY_PROVIDER = 'cx_provider';
     const MODEL_PROVIDERS = Object.freeze([
+        {id:'ordivero',logo:PROVIDER_LOGOS.ordivero,name:'Ordivero 万流归序',baseURL:'https://api.ordivero.com/v1',models:[]},
         {id:'deepseek',logo:PROVIDER_LOGOS.deepseek,name:'DeepSeek',baseURL:DEEPSEEK_BASE,models:[]},
         {id:'openai',logo:PROVIDER_LOGOS.openai,name:'OpenAI',baseURL:'https://api.openai.com/v1',models:[]},
         {id:'qwen',logo:PROVIDER_LOGOS.qwen,name:'阿里云百炼（通义千问）',baseURL:'https://dashscope.aliyuncs.com/compatible-mode/v1',models:[]},
@@ -21,12 +22,15 @@
         deepseek:['deepseek','none'],openai:['openai','none'],qwen:['qwen','none'],kimi:['kimi','none'],glm:['glm','none'],
         volcengine:['volcengine','none'],qianfan:['auto','deepseek','none'],tokenhub:['tokenhub','none'],
         gemini:['openai','none'],groq:['openai','none'],openrouter:['openrouter','none'],
+        // 聚合网关按 OpenAI 兼容协议调用，默认只发送 reasoning_effort，其他协议供按型号手动切换。
+        ordivero:['openai','auto','deepseek','qwen','kimi','glm','openrouter','none'],
         custom:['auto','openai','deepseek','qwen','kimi','glm','openrouter','volcengine','tokenhub','none']
     });
     const SEARCH_PROTOCOLS_BY_PROVIDER = Object.freeze({
         deepseek:['deepseek','external','none'],openai:['external','none'],qwen:['qwen','external','none'],kimi:['external','none'],
         glm:['glm','external','none'],volcengine:['external','none'],qianfan:['external','none'],tokenhub:['external','none'],
         gemini:['external','none'],groq:['external','none'],openrouter:['openrouter','external','none'],
+        ordivero:['external','none'],
         custom:['none','qwen','glm','openrouter','xai','custom-json','external']
     });
     function providerProtocolOptions(provider,kind) {
@@ -34,7 +38,8 @@
         return [...((kind==='search'?SEARCH_PROTOCOLS_BY_PROVIDER:THINKING_PROTOCOLS_BY_PROVIDER)[id] || [])];
     }
     function defaultThinkingProtocol(provider) {
-        return getModelProvider(provider).id==='deepseek'?'deepseek':'none';
+        const id=getModelProvider(provider).id;
+        return id==='deepseek'?'deepseek':id==='ordivero'?'openai':'none';
     }
     function defaultSearchProtocol(provider) {
         return getModelProvider(provider).id==='deepseek'?'deepseek':'none';

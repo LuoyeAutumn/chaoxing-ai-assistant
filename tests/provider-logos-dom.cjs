@@ -49,7 +49,7 @@ async function main() {
     const f = fixture();
     try {
       const provenance = JSON.parse(fs.readFileSync(path.join(root,'assets/provider-logos/provenance.json')));
-      assert.equal(provenance.length,5);
+      assert.equal(provenance.length,6);
       for (const asset of provenance) {
         const dir = path.join(root,'assets/provider-logos');
         assert.equal(hash(fs.readFileSync(path.join(dir,asset.originalFile))),asset.originalSHA256);
@@ -79,10 +79,10 @@ async function main() {
     const f = fixture();
     try {
       const providerRows = [...f.s.getElementById('provider-listbox').children];
-      const providerIds = ['deepseek','openai','qwen','kimi','glm','volcengine','qianfan','tokenhub','gemini','groq','openrouter','custom'];
+      const providerIds = ['ordivero','deepseek','openai','qwen','kimi','glm','volcengine','qianfan','tokenhub','gemini','groq','openrouter','custom'];
       assert.deepEqual([...f.s.getElementById('provider').options].map(option=>option.value),providerIds);
       assert.deepEqual(providerRows.map(row=>row.textContent),providerIds.map(id=>f.api.getModelProvider(id).name));
-      assert.equal(providerRows.filter(row => row.querySelector('img')).length,5);
+      assert.equal(providerRows.filter(row => row.querySelector('img')).length,6);
       assert.equal(providerRows.at(-1).querySelector('img'),null);
       for (const provider of ['deepseek','openai','qwen','kimi','glm']) {
         choose(f,provider);

@@ -1,5 +1,14 @@
 # 更新记录
 
+## v1.34.7（2026-12-21）
+
+- 修复个人空间 `https://i.chaoxing.com/base` 的“学习通AI助手”入口点击无反应：课程列表 iframe 先声明为 `mooc1-x.chaoxing.com/visit/interaction`，再在页面内跳转到 `mooc2-ans.chaoxing.com`，父页按声明地址校验时丢弃了 `open-panel` 消息。
+- 课程列表地址校验改为接受受支持的课程服务器；桥接消息按声明来源、已知的 `mooc2-ans` 和实际消息来源投递。
+- 子页不再用 `document.referrer` 判断父页面来源（跳转后 referrer 变为 `mooc1-x`），改以父页实际下发的握手消息确认；入口可用状态与课程列表绑定随之更新。
+- 课程列表快照与连接核对不再要求声明地址与实际文档地址完全一致，自动刷课的课程列表连接恢复。
+- 模型连接新增预置服务商 Ordivero 万流归序（`https://api.ordivero.com/v1`），使用官方平台图标，凭证与模型列表按 OpenAI 兼容接口读取。
+- Ordivero 默认按 OpenAI 兼容协议发送思考参数，可在设置中切换自动识别、DeepSeek、通义、GLM、Kimi、OpenRouter 或不发送；网络检索沿用外部搜索 API 或关闭。
+
 ## v1.34.6（2026-12-10）
 
 - mooc2 作业的听力/阅读题组按 `.stem_answer` 拆分为独立小题，支持 `.workTextWrap` 选项行、复合 qid 与 `qtype=19`，保留原生 `addChoice` 点击和 `#answer<qid>` 状态核对；修复选项行过滤把行自身当作 `.workTextWrap` 祖先的问题。
