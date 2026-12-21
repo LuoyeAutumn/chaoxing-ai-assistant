@@ -65,6 +65,75 @@
         };
         return {tick,get status(){return status;},get activeVideo(){return state?.video||null;},close(){if(closed)return;closed=true;release();}};
     }
+    const COURSE_VIDEO_DRAG_LIMIT_TEXT = /未完成任务点前无法拖动|完成任务点后即可拖动复习/;
+    function createCourseVideoDragLimitWatcher(owner) {
+        // 平台拒绝拖动时显示限制提示；每次出现都把当前视频回退 10 秒，连续出现则继续回退。
+        const view=owner.defaultView,cooldownMs=800;
+        let closed=false,lastRewindAt=-Infinity,timer=null,scheduled=false;
+        const shown=new Set(),observers=new Map();
+        const documents=()=>courseFrameTree(owner).documents;
+        const messageNode=doc=>{
+            for(const node of doc.querySelectorAll('[role="alert"],.layui-layer-content,.vjs-modal-dialog-content,.vjs-error-display,[class*="toast" i]')) {
+                if(!courseElementVisible(node))continue;
+                const text=clean(node.textContent);
+                if(text.length<=240&&COURSE_VIDEO_DRAG_LIMIT_TEXT.test(text))return node;
+            }
+            // 播放器自带的提示层不一定带上述类型，单独核对播放器容器内的文字。
+            for(const player of doc.querySelectorAll('.video-js,.prism-player,[data-video-player]')) {
+                if(!courseElementVisible(player))continue;
+                const text=clean(player.textContent);
+                if(text.length<=4000&&COURSE_VIDEO_DRAG_LIMIT_TEXT.test(text))return player;
+            }
+            return null;
+        };
+        const targetVideo=doc=>{
+            const visible=video=>video.isConnected&&!video.ended&&courseElementVisible(video);
+            const local=[...doc.querySelectorAll('video')].filter(visible);
+            if(local.length===1)return local[0];
+            const videos=documents().flatMap(item=>[...item.querySelectorAll('video')]).filter(visible);
+            const playing=videos.filter(video=>!video.paused);
+            return playing.length===1?playing[0]:videos.length===1?videos[0]:null;
+        };
+        const rewind=doc=>{
+            const at=Date.now();
+            if(at-lastRewindAt<cooldownMs)return;
+            const video=targetVideo(doc),seconds=Number(video?.currentTime);
+            if(!video||!Number.isFinite(seconds))return;
+            const target=Math.max(0,seconds-10);
+            if(!(target<seconds))return;
+            lastRewindAt=at;
+            try {video.currentTime=target;} catch {}
+        };
+        const scan=()=>{
+            if(closed)return;
+            const docs=documents();
+            // 没有视频的章节不做提示扫描，避免在文档、测验页反复查询。
+            if(!docs.some(doc=>doc.querySelector('video'))){shown.clear();return;}
+            const current=new Set();
+            for(const doc of docs) {
+                if(!doc.body||!messageNode(doc))continue;
+                current.add(doc);
+                if(!shown.has(doc))rewind(doc);
+            }
+            shown.clear();for(const doc of current)shown.add(doc);
+        };
+        const schedule=()=>{
+            if(closed||scheduled)return;
+            scheduled=true;
+            view.setTimeout(()=>{scheduled=false;scan();},120);
+        };
+        const observe=doc=>{
+            if(observers.has(doc))return;
+            const observer=new view.MutationObserver(schedule);
+            observer.observe(doc.documentElement,{subtree:true,childList:true,characterData:true});
+            observers.set(doc,observer);
+        };
+        const refresh=()=>{for(const doc of documents())observe(doc);};
+        refresh();scan();
+        timer=view.setInterval(()=>{if(closed)return;refresh();scan();},700);
+        return {scan,close(){if(closed)return;closed=true;if(timer!==null)view.clearInterval(timer);timer=null;
+            for(const observer of observers.values())observer.disconnect();observers.clear();shown.clear();}};
+    }
     function createEndedCourseFilter(doc) {
         if(!isCourseListFrameURL(pageURL(doc)))return null;
         const attribute='data-cx-ai-ended-course-hidden',managed=new Map();
@@ -109,6 +178,7 @@
         const courseMenus=createCourseMenuManager(doc),defaultCourse=createPersonalCourseDefault(doc,{restored:otherFeaturePageShows.has(doc)});
         const endedCourses=createEndedCourseFilter(doc);
         const controlsPlayback=doc===document&&view.top===view.self&&isCourseStudyURL(view.location);
+        const dragLimit=controlsPlayback?createCourseVideoDragLimitWatcher(doc):null;
         const render=()=>{
             for(const shadow of panels){if(!shadow.host.isConnected){panels.delete(shadow);continue;}
                 shadow.getElementById('other-hide-platform-ai').checked=settings.hidePlatformAi;
@@ -140,7 +210,7 @@
             tick();
         };
         const listener=typeof GM_addValueChangeListener==='function'?GM_addValueChangeListener(OTHER_FEATURES_KEY,apply):null;
-        const close=()=>{if(closed)return;closed=true;if(timer!==null)view.clearInterval(timer);protection?.close();
+        const close=()=>{if(closed)return;closed=true;if(timer!==null)view.clearInterval(timer);protection?.close();dragLimit?.close();
             courseMenus?.close();defaultCourse?.close();endedCourses?.close();
             if(listener!==null&&typeof GM_removeValueChangeListener==='function')GM_removeValueChangeListener(listener);
             if(controlsPlayback)doc.removeEventListener('resume',tick);

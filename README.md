@@ -6,7 +6,7 @@
 >
 > ⚠️本工具将继续长期维护。⚠️本工具不提供考试答题功能，仅提供作业答题。
 
-# <img src="assets/logo-runtime.png" alt="" width="40" height="40" /> 学习通AI助手
+# <img src="assets/logo-runtime.png" alt="" width="40" height="40" /> 超星 Agent
 
 免费的学习通网页辅助脚本，配合篡改猴（Tampermonkey）使用。
 
@@ -34,10 +34,10 @@
 
 首次安装可查看 **[图文安装教程](docs/学习通脚本安装教程.md)**，包含篡改猴安装、允许用户脚本及助手安装步骤。
 
-<a href="https://github.com/LuoyeAutumn/chaoxing-ai-assistant/raw/HEAD/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js"><img src="assets/install-button.svg" alt="点击一键安装或更新学习通AI助手" width="180" /></a>
+<a href="https://github.com/LuoyeAutumn/chaoxing-ai-assistant/raw/HEAD/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js"><img src="assets/install-button.svg" alt="点击一键安装或更新超星 Agent" width="180" /></a>
 
 1. 安装并启用 [篡改猴（Tampermonkey）](https://www.tampermonkey.net/)，点击上方链接确认安装或更新，然后刷新学习通页面。
-2. 打开「学习通AI助手」，在「设置 → 模型设置」配置模型和自己的 API Key；图片题请选择支持图片的模型。
+2. 打开「超星 Agent」，在「设置 → 模型设置」配置模型和自己的 API Key；图片题请选择支持图片的模型。
 3. 测验或作业使用「一键生成答案」，核对结果后保存或提交。
 4. 课程页面在「刷课设置」调整选项，再到「待刷列表」开始；多门课程从个人空间课程列表勾选后开始。
 
@@ -47,7 +47,7 @@
 
 ### 没有显示脚本窗口？
 
-如果安装后没有显示「学习通AI助手」窗口，请按下图进入篡改猴扩展管理页，开启「允许运行用户脚本」，然后刷新学习通页面。
+如果安装后没有显示「超星 Agent」窗口，请按下图进入篡改猴扩展管理页，开启「允许运行用户脚本」，然后刷新学习通页面。
 
 | ① 进入篡改猴管理页 | ② 开启「允许运行用户脚本」 |
 | :---: | :---: |

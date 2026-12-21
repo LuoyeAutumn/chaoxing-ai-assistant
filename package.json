@@ -1,8 +1,8 @@
 {
-  "name": "chaoxing-ai-assistant",
+  "name": "chaoxing-agent",
   "version": "2.0.0",
   "private": true,
-  "description": "学习通AI助手的本地 DOM 模拟验证",
+  "description": "超星 Agent 的本地 DOM 模拟验证",
   "author": "LuoyeAutumn",
   "repository": {
     "type": "git",

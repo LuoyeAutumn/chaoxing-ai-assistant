@@ -137,7 +137,7 @@ core = re.sub(r'(?m)^// @version\s+[^\r\n]+', f'// @version      {VERSION}', cor
 core = re.sub(r'(?m)^// @author\s+[^\r\n]+', '// @author       LuoyeAutumn; font decoding by wyn665817', core)
 core = re.sub(r"version: '[0-9.]+'", f"version: '{VERSION}'", core)
 core = re.sub(r"const ASSISTANT_VERSION = '[0-9.]+'", f"const ASSISTANT_VERSION = '{VERSION}'", core)
-template = re.sub(r'学习通AI助手 v[0-9.]+', f'学习通AI助手 v{VERSION}', template)
+template = re.sub(r'超星 Agent v[0-9.]+', f'超星 Agent v{VERSION}', template)
 intro_placeholder = '<!-- PROJECT_INTRO -->'
 assert template.count(intro_placeholder) == 1
 template = template.replace(intro_placeholder, intro)

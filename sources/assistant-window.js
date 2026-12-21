@@ -93,7 +93,7 @@
             }
         };
         el('panel').setAttribute('role', 'dialog');
-        el('panel').setAttribute('aria-label', '学习通AI助手');
+        el('panel').setAttribute('aria-label', '超星 Agent');
         const closePanel = () => {
             setAssistantWindowMode('closed');
             settingsButton()?.focus();

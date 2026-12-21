@@ -97,7 +97,7 @@
         assert(f.api.resolveQuizHeader()===f.d.querySelector('.ceyan_name'),'标题定位错误');
         assert(f.d.querySelector('.ceyan_name .cx-ai-title-row #cx-ai-toolbar'),'工具条不在标题行');
         const s=f.d.getElementById('cx-ai-toolbar').shadowRoot;
-        assert(s.getElementById('generate').textContent.includes('一键生成答案') && s.getElementById('settings').textContent==='学习通AI助手','按钮文字');
+        assert(s.getElementById('generate').textContent.includes('一键生成答案') && s.getElementById('settings').textContent==='超星 Agent','按钮文字');
         assert(!f.d.getElementById('cx-ai-study-root').shadowRoot.getElementById('open'),'旧按钮未移除');
         f.api.initQuizAssistant();assert(f.d.querySelectorAll('#cx-ai-toolbar').length===1,'重复工具条');f.remove();
     });

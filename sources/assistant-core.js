@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         学习通 AI 助手
+// @name         超星 Agent
 // @namespace    local.chaoxing.quiz
 // @homepageURL  https://github.com/LuoyeAutumn/chaoxing-ai-assistant
 // @icon         __ASSISTANT_ICON__
@@ -761,7 +761,7 @@
     async function testExternalSearchConnection(configuration, {signal,guard}={}) {
         guard?.();
         if(!configuration?.url)throw new Error('外部搜索配置不完整，请先填写接口地址');
-        const request=externalSearchRequest(configuration,'学习通 AI 助手 搜索测试');
+        const request=externalSearchRequest(configuration,'超星 Agent 搜索测试');
         const limit=configuredRequestTimeout(30000);
         let payload;
         try {

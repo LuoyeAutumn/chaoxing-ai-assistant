@@ -60,7 +60,7 @@ function fixture(type, url = 'https://mooc1.chaoxing.com/mycourse/studentstudy?c
             assert.equal(entry.style.paddingRight, '24px');
             assert.equal(d.getElementById('cx-ai-toolbar'), null);
             const button = entry.shadowRoot.getElementById('settings');
-            assert.equal(button.textContent, '学习通AI助手');
+            assert.equal(button.textContent, '超星 Agent');
             assert.equal(entry.shadowRoot.getElementById('course-controls'),null);
             button.click();
             const s = d.getElementById('cx-ai-study-root').shadowRoot;

@@ -65,7 +65,7 @@
           @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
           #status{font-size:12px;text-align:right;overflow-wrap:anywhere;max-width:360px;margin-top:4px}
           #status:empty{display:none}
-        </style><div class="buttons"><button type="button" id="generate"><span class="spinner" hidden aria-hidden="true"></span><span id="label">一键生成答案</span></button><button type="button" id="settings">学习通AI助手</button></div><div id="status" role="status" aria-live="polite"></div>`;
+        </style><div class="buttons"><button type="button" id="generate"><span class="spinner" hidden aria-hidden="true"></span><span id="label">一键生成答案</span></button><button type="button" id="settings">超星 Agent</button></div><div id="status" role="status" aria-live="polite"></div>`;
         registerAssistantUiHost(host);
         placeQuizToolbar(doc, host, resolveToolbarTarget(doc));
         toolbarView = { host, shadow };
