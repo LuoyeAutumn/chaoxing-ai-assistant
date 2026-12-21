@@ -15,6 +15,8 @@
         {id:'openrouter',name:'OpenRouter',baseURL:'https://openrouter.ai/api/v1',models:[]},
         {id:'custom',name:'自定义',baseURL:'',models:[]}
     ]);
+    // 当前仅展示 Ordivero 与自定义；其他预置服务商配置与代码保留，暂不在界面显示。
+    const VISIBLE_MODEL_PROVIDER_IDS = Object.freeze(['ordivero','custom']);
     // 思考与网络检索的参数协议。不同 OpenAI 兼容平台字段不同，按平台默认并允许自定义接口覆盖。
     const THINKING_PROTOCOLS = Object.freeze(['auto','openai','deepseek','qwen','kimi','glm','openrouter','volcengine','tokenhub','none']);
     const SEARCH_PROTOCOLS = Object.freeze(['none','deepseek','qwen','glm','openrouter','xai','custom-json','external']);
@@ -79,8 +81,15 @@
         if(settings.model && !models.some(item=>item.id===settings.model))saveProviderSetting('model','',settings.provider);
         if(settings.infoModel && !models.some(item=>item.id===settings.infoModel))saveProviderSetting('infoModel','',settings.provider);
     }
+    function isModelProviderVisible(provider) {
+        const id=typeof provider==='object'?provider?.id:provider;
+        return VISIBLE_MODEL_PROVIDER_IDS.includes(id);
+    }
     function getModelProvider(id = get(KEY_PROVIDER,'deepseek')) {
-        return MODEL_PROVIDERS.find(item=>item.id===id) || MODEL_PROVIDERS[0];
+        const provider=MODEL_PROVIDERS.find(item=>item.id===id);
+        if(provider && isModelProviderVisible(provider.id))return provider;
+        // 其他预置服务商已隐藏；旧配置回落到首个可见服务商，避免界面与保存字段错位。
+        return MODEL_PROVIDERS.find(item=>isModelProviderVisible(item.id)) || MODEL_PROVIDERS[0];
     }
     function providerModelCapabilities(provider, model) {
         const platform=getModelProvider(typeof provider==='object'?provider.id:provider);

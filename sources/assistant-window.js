@@ -10,6 +10,7 @@
         /* PANEL_TEMPLATE */
         const providerSelect = shadow.getElementById('provider');
         for (const provider of MODEL_PROVIDERS) {
+            if (!isModelProviderVisible(provider.id)) continue;
             const option = doc.createElement('option');
             option.value = provider.id;
             option.textContent = provider.name;
@@ -125,6 +126,10 @@
             if (ctl.state.busy || courseRunActive()) return;
             set(KEY_PROVIDER, getModelProvider(el('provider').value).id);
             renderModelSettings(ctl); changedModelSettings();
+        };
+        el('open-ordivero').onclick = event => {
+            if (!trustedAssistantActivation(event, el('open-ordivero'))) return;
+            window.open('https://platform.ordivero.com/', '_blank', 'noopener,noreferrer');
         };
         el('save-custom').onclick = event => {
             if (!trustedAssistantActivation(event, el('save-custom'))) return;
