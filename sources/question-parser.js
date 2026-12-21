@@ -333,15 +333,35 @@
     }
     function readQuestionUEditorBlanks(node,id,candidates) {
         const invalid=(reason,initializing=false)=>({valid:false,initializing,diagnostics:[`UEditor：${reason}`]});
-        // Only the native blank rows and explicit visible blank numbers establish slot order.
-        // Editor IDs and UE registry order are never used to infer the blank number.
+        // 原生空位行优先；没有空位行时按题干中内联编辑器的原生 DOM 顺序编号。
+        // 编辑器 ID 与 UE 注册表顺序都只用于关联实例，不用来推断空号。
         const owner=element=>element.closest('.singleQuesId,.question-item[data-question-id],[data-questionid]')||element.closest('.TiMu');
         const rows=[...node.querySelectorAll('.blankItemDiv')].filter(row=>owner(row)===node);
-        const inputs=textInputs(node);
         if(!/^\d+$/.test(String(id))||!node.matches('.singleQuesId')||node.id!==`question${id}`||node.getAttribute('data')!==String(id)
             ||node.ownerDocument.querySelectorAll(`[id="question${id}"]`).length!==1
             ||node.ownerDocument.querySelectorAll(`.singleQuesId[data="${id}"]`).length!==1)
             return invalid('多空题的原生题目身份无法唯一对应');
+        if(!rows.length) {
+            // 新版作业把空位渲染成题干下方的内联编辑器，没有 .blankItemDiv 和“第N空”原生行。
+            const shells=[...node.querySelectorAll('.textDIV')].filter(shell=>owner(shell)===node
+                &&candidates.some(input=>input.closest('.textDIV')===shell));
+            if(shells.length<2||shells.length!==candidates.length
+                ||candidates.some(input=>!shells.includes(input.closest('.textDIV')))
+                ||shells.some((shell,index)=>shells.some((other,otherIndex)=>otherIndex!==index&&(shell.contains(other)||other.contains(shell)))))
+                return invalid('内联空位的答案字段或编辑器数量不一致');
+            const slots=[];
+            for(const [index,shell] of shells.entries()) {
+                const fields=[...shell.querySelectorAll('textarea')].filter(field=>!field.closest('.cx-ai-ignore')&&candidates.includes(field));
+                const editors=[...shell.querySelectorAll('.edui-editor')],frames=[...shell.querySelectorAll('iframe')];
+                if(fields.length!==1||editors.length!==1||frames.length!==1||!editors[0].contains(frames[0]))
+                    return invalid(`第${index+1}空的内联编辑器结构不唯一`);
+                const input=fields[0],number=index+1,ueditor=readQuestionUEditor(node,id,input);
+                if(!ueditor?.valid)return invalid(`第${number}空：${ueditor?.diagnostics?.map(reason=>reason.replace(/^UEditor：/,'')).join('；')||'编辑器关联无法确认'}`,ueditor?.initializing===true);
+                slots.push({id:input.id,number,domIndex:index,text:`第${number}空（本题共${shells.length}空，仅返回此空答案）`,label:`第${number}空`,row:shell,control:input,ueditor});
+            }
+            return {valid:true,multiple:true,diagnostics:[],slots};
+        }
+        const inputs=textInputs(node);
         if(rows.length!==candidates.length||inputs.length!==candidates.length
             ||inputs.some(input=>!candidates.includes(input))||node.querySelectorAll('iframe').length!==candidates.length
             ||node.querySelectorAll('.edui-editor').length!==candidates.length)
@@ -466,7 +486,7 @@
             if(!registry||typeof registry!=='object')return invalid('未找到已存在的编辑器实例',true);
             const matches=instances.filter(editor=>editor.key===input.id);
             if(matches.length!==1)return invalid(matches.length?'编辑器与题目无法唯一对应':'未找到与答案字段对应的编辑器实例',!matches.length);
-            const frameRoot=slotInput?input.closest('.blankItemDiv'):node;
+            const frameRoot=slotInput?(input.closest('.blankItemDiv')||input.closest('.textDIV')):node;
             const editor=matches[0],frames=[...(frameRoot?.querySelectorAll('iframe')||[])];
             if(![1,true].includes(editor.isReady))return invalid('编辑器实例未就绪',true);
             if('textarea' in editor&&!same(editor.textarea,input))return invalid('编辑器与原生 textarea 关联不一致');

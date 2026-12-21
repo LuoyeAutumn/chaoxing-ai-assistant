@@ -1,6 +1,6 @@
 # 更新记录
 
-## v1.34.7（2026-12-21）
+## v2.0.0（2026-12-21）
 
 - 修复个人空间 `https://i.chaoxing.com/base` 的“学习通AI助手”入口点击无反应：课程列表 iframe 先声明为 `mooc1-x.chaoxing.com/visit/interaction`，再在页面内跳转到 `mooc2-ans.chaoxing.com`，父页按声明地址校验时丢弃了 `open-panel` 消息。
 - 课程列表地址校验改为接受受支持的课程服务器；桥接消息按声明来源、已知的 `mooc2-ans` 和实际消息来源投递。
@@ -8,6 +8,8 @@
 - 课程列表快照与连接核对不再要求声明地址与实际文档地址完全一致，自动刷课的课程列表连接恢复。
 - 模型连接新增预置服务商 Ordivero 万流归序（`https://api.ordivero.com/v1`），使用官方平台图标，凭证与模型列表按 OpenAI 兼容接口读取。
 - Ordivero 默认按 OpenAI 兼容协议发送思考参数，可在设置中切换自动识别、DeepSeek、通义、GLM、Kimi、OpenRouter 或不发送；网络检索沿用外部搜索 API 或关闭。
+- 修复多空填空题在“内联编辑器”版作业中提示“UEditor：多空题的空位、答案字段或编辑器数量不一致”：该版式没有 `.blankItemDiv` 空位行，现按题干中 `.textDIV` 的原生 DOM 顺序逐空关联 UEditor，不再要求整题空位行数量相等。
+- 内联版式仍逐空核对答案字段归属、编辑器容器唯一、题目身份与空位顺序；原 `.blankItemDiv` 版式的校验保持不变。
 
 ## v1.34.6（2026-12-10）
 
