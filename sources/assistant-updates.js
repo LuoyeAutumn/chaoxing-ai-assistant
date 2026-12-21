@@ -7,8 +7,15 @@
     let assistantUpdateListener = null, assistantUpdateGeneration = 0, assistantUpdateMessage = '';
 
     function assistantVersionParts(value) {
-        const match = /^v?(\d{1,4})\.(\d{2})(?:\.(0|[1-9]\d{0,3}))?$/.exec(String(value ?? ''));
+        // 同时支持旧版 X.YY 与 X.Y.Z；标签是否规范统一用 assistantVersionTag 还原后核对。
+        const match = /^v?(\d{1,4})\.(\d{1,4})(?:\.(\d{1,4}))?$/.exec(String(value ?? ''));
         return match ? [Number(match[1]), Number(match[2]), ...(match[3] === undefined ? [] : [Number(match[3])])] : null;
+    }
+    function assistantVersionTag(version) {
+        if (!Array.isArray(version) || !version.length) return '';
+        return version.length === 3
+            ? `v${version[0]}.${version[1]}.${version[2]}`
+            : `v${version[0]}.${String(version[1]).padStart(2,'0')}`;
     }
     function assistantVersionIsNewer(value) {
         const a = assistantVersionParts(value), b = assistantVersionParts(ASSISTANT_VERSION);
@@ -30,7 +37,7 @@
         try { release = JSON.parse(text); } catch { throw new Error('正式发行版信息无效，请稍后重试'); }
         const version = release && assistantVersionParts(release.tag_name);
         if (!version || release.draft !== false || release.prerelease !== false
-            || release.tag_name !== `v${version[0]}.${String(version[1]).padStart(2,'0')}${version.length === 3 ? '.' + version[2] : ''}`)
+            || release.tag_name !== assistantVersionTag(version))
             throw new Error('正式发行版信息无效，请稍后重试');
         return release.tag_name.slice(1);
     }
