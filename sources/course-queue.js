@@ -12,7 +12,7 @@
     function courseQueueActive(record=courseQueueRecord()) {return Boolean(record&&COURSE_QUEUE_ACTIVE.includes(record.phase));}
     function courseQueueIntermediate(url) {
         return Boolean(url&&(isCourseStudyHost(url.hostname)||url.hostname==='mooc2-ans.chaoxing.com')
-            &&['/visit/stucoursemiddle','/mycourse/transfer'].includes(url.pathname));
+            &&['/visit/stucoursemiddle','/mooc-ans/visit/stucoursemiddle','/mycourse/transfer'].includes(url.pathname));
     }
     function courseQueueWrite(record,patch) {
         const latest=courseQueueRecord();

@@ -33,7 +33,7 @@
             const url=new URL(raw),context=courseURLContext(url);
             if(url.protocol!=='https:'||url.username||url.password||url.hash
                 ||!isCourseStudyHost(url.hostname)
-                ||url.pathname!=='/visit/stucoursemiddle'||context.conflict
+                ||!['/visit/stucoursemiddle','/mooc-ans/visit/stucoursemiddle'].includes(url.pathname)||context.conflict
                 ||![context.course,context.classroom,context.student].every(value=>/^\d+$/.test(value))
                 ||identity&&!sameCourseHomeIdentity(context,identity))return null;
             return url;
@@ -43,10 +43,18 @@
         if(!isCourseListFrameURL(pageURL(doc)))return null;
         const root=doc.getElementById('courselistArea'),seen=new Set(),items=[];
         if(!root||!doc.getElementById('courseList'))return null;
-        for(const card of root.querySelectorAll('.course.learnCourse')) {
+        for(const card of root.querySelectorAll('.course')) {
             const links=[...card.querySelectorAll('h3 a[href]')],link=links.length===1?links[0]:null;
             const url=link&&courseListNativeURL(link.href),context=url&&courseURLContext(url),title=clean(link?.textContent);
-            if(!context||!title||title.length>500||card.id!==`c_${context.course}`
+            if(!context||!title||title.length>500)continue;
+            // 新版课程卡片带 learnCourse 与 c_/stu_ 标记；旧版为 li.course 并通过原生属性标识课程。
+            const legacy=card.matches('li.course[courseid][clazzid]');
+            const personId=card.getAttribute('personid');
+            if(legacy) {
+                if(card.getAttribute('courseid')!==context.course||card.getAttribute('clazzid')!==context.classroom
+                    ||card.id!==`course_${context.course}_${context.classroom}`
+                    ||personId&&personId!==context.student)continue;
+            } else if(!card.classList.contains('learnCourse')||card.id!==`c_${context.course}`
                 ||!card.classList.contains(`stu_${context.classroom}`))continue;
             const identity={course:context.course,classroom:context.classroom,student:context.student};
             const key=[identity.course,identity.classroom,identity.student].join(':');
@@ -239,13 +247,20 @@
         if(searches.length!==1)return null;
         // The native toolbar is outside #courselistArea on the current course list.
         const toolbar=searches[0].closest('.btn_group');
-        const natives=toolbar?[...toolbar.querySelectorAll('.assistantBtn')].filter(node=>node.closest('.btn_group')===toolbar):[];
-        return natives.length===1?{toolbar,native:natives[0]}:null;
+        if(!toolbar)return null;
+        const natives=[...toolbar.querySelectorAll('.assistantBtn')].filter(node=>node.closest('.btn_group')===toolbar);
+        if(natives.length===1)return {toolbar,anchor:natives[0],legacy:false};
+        if(natives.length)return null;
+        // 旧版个人空间课程列表没有平台“学习规划助手”按钮，入口挂到同一工具栏搜索框左侧。
+        const searchBox=searches[0].closest('.dataSearch');
+        const anchor=searchBox?.parentElement;
+        if(!anchor||anchor.parentElement!==toolbar||!toolbar.querySelector('#addCourse,#addFolder,#newCourse'))return null;
+        return {toolbar,anchor,legacy:true};
     }
     function mountCourseListEntry() {
         const context=courseListEntryContext();
         if(!context){document.getElementById('cx-ai-course-list-entry')?.remove();return;}
-        const {native}=context;
+        const {anchor,legacy}=context;
         let host=document.getElementById('cx-ai-course-list-entry');
         if(!host) {
             host=document.createElement('span');host.id='cx-ai-course-list-entry';
@@ -257,7 +272,7 @@
             shadow.querySelector('button').onclick=event=>{
                 if(!trustedAssistantActivation(event,shadow.querySelector('button')))return;
                 const current=courseListEntryContext();
-                if(!current||host.parentElement!==current.toolbar||current.native.nextElementSibling!==host)return;
+                if(!current||host.parentElement!==current.toolbar||current.anchor.nextElementSibling!==host)return;
                 // Opening the UI never grants navigation or startup authority; those still use the private binding.
                 window.parent.postMessage({channel:COURSE_LIST_CHANNEL,kind:'open-panel'},'https://i.chaoxing.com');
             };
@@ -265,7 +280,8 @@
         let parentOrigin;try{parentOrigin=new URL(document.referrer).origin;}catch{}
         // 父页握手成功或 referrer 仍是个人空间时才启用入口，避免被其他站点嵌入时误开界面。
         setAssistantControlDisabled(host.shadowRoot.querySelector('button'),courseListClosed||window===window.top||(courseListParentOrigin!=='https://i.chaoxing.com'&&parentOrigin!=='https://i.chaoxing.com'),'请从个人空间课程列表打开助手');
-        if(native.nextElementSibling!==host)native.after(host);
+        host.style.height=legacy?'36px':'40px';
+        if(anchor.nextElementSibling!==host)anchor.after(host);
     }
     function initCourseListTransport() {
         if(!isCourseListPage()&&!isCourseListFrameURL(pageURL(document)))return;
