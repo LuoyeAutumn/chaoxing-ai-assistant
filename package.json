@@ -1,6 +1,6 @@
 {
   "name": "chaoxing-agent",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "description": "超星 Agent 的本地 DOM 模拟验证",
   "author": "LuoyeAutumn",

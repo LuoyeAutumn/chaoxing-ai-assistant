@@ -246,7 +246,7 @@
         const level=['low','high','max'].includes(effort) ? effort : 'high';
         const modelText=String(model || '').toLowerCase();
         if(protocol==='openai') {
-            if(thinking)payload.reasoning_effort=level==='max'?'high':level;
+            if(thinking)payload.reasoning_effort=level;
             return;
         }
         if(protocol==='deepseek' || protocol==='glm') {
@@ -267,10 +267,10 @@
             return;
         }
         if(protocol==='kimi') {
-            if(thinking)payload.reasoning_effort=level==='max'?'high':level;
+            if(thinking)payload.reasoning_effort=level;
             return;
         }
-        if(protocol==='openrouter')payload.reasoning=thinking?{enabled:true,effort:level==='max'?'high':level}:{enabled:false};
+        if(protocol==='openrouter')payload.reasoning=thinking?{enabled:true,effort:level}:{enabled:false};
     }
     function applySearchParameters(payload,protocol,enabled,settings) {
         // 外部搜索由脚本直接请求搜索服务，不向模型接口注入检索参数。

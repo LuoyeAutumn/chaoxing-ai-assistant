@@ -257,6 +257,31 @@
         if(!anchor||anchor.parentElement!==toolbar||!toolbar.querySelector('#addCourse,#addFolder,#newCourse'))return null;
         return {toolbar,anchor,legacy:true};
     }
+    // 旧版课程卡片不提供任务点进度；沿用平台“体验新版”的做法切到新版课程列表 iframe。
+    function switchLegacyCourseListToNewVersion(doc=document) {
+        try {
+            const root=doc.documentElement;
+            if(!root||root.dataset.cxSwitchNewVersion==='true')return false;
+            const currentURL=pageURL(doc);
+            let moocDomain='';
+            const raw=doc.getElementById('curMoocDomian')?.value?.trim();
+            if(raw) {
+                try {
+                    const candidate=new URL(raw);
+                    if(candidate.protocol==='https:'&&!candidate.username&&!candidate.password&&!candidate.search&&!candidate.hash
+                        &&isCourseStudyHost(candidate.hostname)&&['/mooc-ans','/mooc-ans/'].includes(candidate.pathname))
+                        moocDomain=`https://${candidate.hostname}/mooc-ans`;
+                } catch {}
+            }
+            if(!moocDomain&&isCourseStudyHost(currentURL?.hostname))moocDomain=`https://${currentURL.hostname}/mooc-ans`;
+            if(!moocDomain)return false;
+            root.dataset.cxSwitchNewVersion='true';
+            try{doc.defaultView.localStorage.setItem('newMoocVersion','1');}catch{}
+            const target=`${COURSE_HOME_ORIGIN}/mooc2-ans/visit/interaction?moocDomain=${moocDomain}`;
+            try{doc.defaultView.location.assign(target);return true;}
+            catch {delete root.dataset.cxSwitchNewVersion;return false;}
+        } catch {return false;}
+    }
     function mountCourseListEntry() {
         const context=courseListEntryContext();
         if(!context){document.getElementById('cx-ai-course-list-entry')?.remove();return;}
@@ -275,6 +300,7 @@
                 if(!current||host.parentElement!==current.toolbar||current.anchor.nextElementSibling!==host)return;
                 // Opening the UI never grants navigation or startup authority; those still use the private binding.
                 window.parent.postMessage({channel:COURSE_LIST_CHANNEL,kind:'open-panel'},'https://i.chaoxing.com');
+                if(current.legacy)switchLegacyCourseListToNewVersion();
             };
         }
         let parentOrigin;try{parentOrigin=new URL(document.referrer).origin;}catch{}
