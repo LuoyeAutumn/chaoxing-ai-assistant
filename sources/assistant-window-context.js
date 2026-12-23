@@ -171,4 +171,4 @@
             focus: focus === true
         };
     }
-    const PROJECT_GITHUB_URL = 'https://github.com/LuoyeAutumn/studyark';
+    const PROJECT_GITHUB_URL = 'https://github.com/LuoyeAutumn/xuexitong-studyark';

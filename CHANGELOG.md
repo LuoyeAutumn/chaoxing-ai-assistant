@@ -3,8 +3,8 @@
 ## v2.0.4（2026-12-23）
 
 - 项目更名为「学舟助手」（StudyArk）：脚本名称、面板标题、各页面入口按钮、悬浮按钮说明、“关于”弹窗与 README 同步更新。
-- GitHub 仓库更名为 `LuoyeAutumn/studyark`，脚本主页、更新地址、安装链接与 README 链接同步切换；脚本文件名与更新校验方式保持不变。
-- Electron 桌面浏览器原型独立为单独项目「学舟浏览器」（StudyArk Browser），迁出至 `e:\studyark-browser`。
+- GitHub 仓库更名为 `LuoyeAutumn/xuexitong-studyark`，脚本主页、更新地址、安装链接与 README 链接同步切换；脚本文件名与更新校验方式保持不变。
+- Electron 桌面浏览器原型独立为单独项目「学舟浏览器」（StudyArk Browser），迁出至 `e:\xuexitong-studyark-browser`。
 
 ## v2.0.3（2026-12-22）
 

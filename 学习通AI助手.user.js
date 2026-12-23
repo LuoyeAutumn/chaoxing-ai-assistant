@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         学舟助手
 // @namespace    local.chaoxing.quiz
-// @homepageURL  https://github.com/LuoyeAutumn/studyark
+// @homepageURL  https://github.com/LuoyeAutumn/xuexitong-studyark
 // @icon         data:image/png;base64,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
-// @updateURL    https://raw.githubusercontent.com/LuoyeAutumn/studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
-// @downloadURL  https://raw.githubusercontent.com/LuoyeAutumn/studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
+// @updateURL    https://raw.githubusercontent.com/LuoyeAutumn/xuexitong-studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
+// @downloadURL  https://raw.githubusercontent.com/LuoyeAutumn/xuexitong-studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
 // @version      2.0.4
 // @description  字体解密、后台播放优化、多平台 AI 分析与预填、课程自动学习
 // @match        *://*.chaoxing.com/*
@@ -4987,7 +4987,7 @@ Typr["U"] = {
         for (const shadow of [panelView?.shadow, toolbarView?.shadow, credentialView?.shadow]) assistantControlFeedback.get(shadow)?.();
     }
     const ASSISTANT_UPDATE_KEY = 'cx_assistant_update';
-    const ASSISTANT_UPDATE_SOURCE = 'https://api.github.com/repos/LuoyeAutumn/studyark/releases/latest';
+    const ASSISTANT_UPDATE_SOURCE = 'https://api.github.com/repos/LuoyeAutumn/xuexitong-studyark/releases/latest';
     const ASSISTANT_UPDATE_CACHE_SOURCE = 'github-release-v1';
     const assistantUpdateOpen = window.open.bind(window);
     let assistantUpdatePending = null, assistantUpdateAbort = null;
@@ -5031,7 +5031,7 @@ Typr["U"] = {
     }
     function assistantUpdateDownloadURL(version) {
         if (!assistantVersionParts(version)) return '';
-        return `https://raw.githubusercontent.com/LuoyeAutumn/studyark/v${String(version).replace(/^v/,'')}/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js`;
+        return `https://raw.githubusercontent.com/LuoyeAutumn/xuexitong-studyark/v${String(version).replace(/^v/,'')}/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js`;
     }
     function assistantUpdateScriptVersion(script) {
         const header = typeof script === 'string' && /^\/\/ ==UserScript==\r?\n([\s\S]{1,16000}?)^\/\/ ==\/UserScript==/m.exec(script);
@@ -16064,7 +16064,7 @@ Typr["U"] = {
             focus: focus === true
         };
     }
-    const PROJECT_GITHUB_URL = 'https://github.com/LuoyeAutumn/studyark';
+    const PROJECT_GITHUB_URL = 'https://github.com/LuoyeAutumn/xuexitong-studyark';
     // 题目结果、原图、逐题操作与复制展示。
     const QUESTION_TYPE_LABELS = { single: '单选题', multiple: '多选题', judge: '判断题', blank: '填空题', essay: '简答题', matching:'连线题', sort:'排序题', unknown: '未识别题型' };
 
@@ -17369,7 +17369,7 @@ Typr["U"] = {
             <p>注意！本程序是完全免费的，如果您看到别的地方在卖这个程序，请举报！</p>
             <p>本项目是第三方工具，与超星、学习通及 DeepSeek 官方无隶属关系。字体解密基于 wyn665817 的「超星字体解密」脚本。</p>
             <p>如果你喜欢这个脚本，可以帮我去GitHub点点小🌟吗？非常感谢您！</p>
-            <p id="github-note">项目主页：<a href="https://github.com/LuoyeAutumn/studyark" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">https://github.com/LuoyeAutumn/studyark</a></p>
+            <p id="github-note">项目主页：<a href="https://github.com/LuoyeAutumn/xuexitong-studyark" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">https://github.com/LuoyeAutumn/xuexitong-studyark</a></p>
             </div>
           </dialog>
 

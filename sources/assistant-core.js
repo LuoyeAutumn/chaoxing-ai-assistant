@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         学舟助手
 // @namespace    local.chaoxing.quiz
-// @homepageURL  https://github.com/LuoyeAutumn/studyark
+// @homepageURL  https://github.com/LuoyeAutumn/xuexitong-studyark
 // @icon         __ASSISTANT_ICON__
-// @updateURL    https://raw.githubusercontent.com/LuoyeAutumn/studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
-// @downloadURL  https://raw.githubusercontent.com/LuoyeAutumn/studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
+// @updateURL    https://raw.githubusercontent.com/LuoyeAutumn/xuexitong-studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
+// @downloadURL  https://raw.githubusercontent.com/LuoyeAutumn/xuexitong-studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
 // @version      1.34.5
 // @description  字体解密、后台播放优化、多平台 AI 分析与预填、课程自动学习
 // @match        *://*.chaoxing.com/*
