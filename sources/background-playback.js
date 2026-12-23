@@ -144,7 +144,7 @@
             if (!playing && !(runner?.busy && runner.mode === 'study')) return;
             try {
                 GM_notification({
-                    title: '超星 Agent',
+                    title: '学舟助手',
                     text: '课程标签页已被浏览器冻结，学习可能中断。请及时返回课程页面。',
                     tag: 'cx-ai-course-frozen'
                 });

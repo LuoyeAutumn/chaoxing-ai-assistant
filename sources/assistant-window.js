@@ -94,7 +94,7 @@
             }
         };
         el('panel').setAttribute('role', 'dialog');
-        el('panel').setAttribute('aria-label', '超星 Agent');
+        el('panel').setAttribute('aria-label', '学舟助手');
         const closePanel = () => {
             setAssistantWindowMode('closed');
             settingsButton()?.focus();

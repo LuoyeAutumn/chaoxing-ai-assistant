@@ -288,7 +288,7 @@ const probeSettings=f=>({owner:f.d,submit:false,skipLearned:true});
     assert(f.d.getElementById('cx-ai-study-root'));assert(f.d.getElementById('cx-ai-study-toolbar'));
     assert.equal(f.api.studyOwnerDocument(f.doc),f.d);
     const nested=f.doc.createElement('iframe');f.doc.body.append(nested);assert.equal(f.api.studyOwnerDocument(nested.contentDocument),f.d);
-    const button=f.d.getElementById('cx-ai-study-toolbar').shadowRoot.getElementById('settings');assert.match(button.textContent,/超星 Agent/);button.click();
+    const button=f.d.getElementById('cx-ai-study-toolbar').shadowRoot.getElementById('settings');assert.match(button.textContent,/学舟助手/);button.click();
     f.api.initStudyAssistant();f.api.initStudyAssistant();assert.equal(f.d.querySelectorAll('#cx-ai-study-root').length,1);assert.equal(f.d.querySelectorAll('#cx-ai-study-toolbar').length,1);
     const next=f.d.createElement('iframe');next.id='iframe';f.d.querySelector('#mainid #iframe').replaceWith(next);f.api.initStudyAssistant();
     assert.equal(f.api.courseFrameTree(f.d).root,next);assert.equal(next.previousElementSibling.id,'cx-ai-study-toolbar');assert.equal(f.d.querySelectorAll('#cx-ai-study-root').length,1);

@@ -1,5 +1,11 @@
 # 更新记录
 
+## v2.0.4（2026-12-23）
+
+- 项目更名为「学舟助手」（StudyArk）：脚本名称、面板标题、各页面入口按钮、悬浮按钮说明、“关于”弹窗与 README 同步更新。
+- GitHub 仓库更名为 `LuoyeAutumn/studyark`，脚本主页、更新地址、安装链接与 README 链接同步切换；脚本文件名与更新校验方式保持不变。
+- Electron 桌面浏览器原型独立为单独项目「学舟浏览器」（StudyArk Browser），迁出至 `e:\studyark-browser`。
+
 ## v2.0.3（2026-12-22）
 
 - 旧版个人空间课程列表打开“超星 Agent”时，自动把课程列表 iframe 切换到新版（沿用平台“体验新版”的 `newMoocVersion` 标记与 `mooc2-ans/visit/interaction` 地址），新版列表加载任务点进度，待刷列表不再全部显示“无任务点”。

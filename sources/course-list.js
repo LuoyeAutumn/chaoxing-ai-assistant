@@ -291,7 +291,7 @@
             host=document.createElement('span');host.id='cx-ai-course-list-entry';
             host.style.cssText='float:right;display:inline-flex;margin-right:14px;align-items:center;height:40px';
             const shadow=host.attachShadow({mode:'open'});
-            shadow.innerHTML='<style>button{border:1px solid #e0e7fa;background:#f1f4ff;color:#4b59bd;border-radius:20px;padding:7px 14px;font:13px/1.5 "Microsoft YaHei",sans-serif;white-space:nowrap;cursor:pointer}button:hover{background:#e9eeff}button:focus-visible{outline:2px solid #4b59bd;outline-offset:2px}</style><button type="button" aria-haspopup="dialog">超星 Agent</button>';
+            shadow.innerHTML='<style>button{border:1px solid #e0e7fa;background:#f1f4ff;color:#4b59bd;border-radius:20px;padding:7px 14px;font:13px/1.5 "Microsoft YaHei",sans-serif;white-space:nowrap;cursor:pointer}button:hover{background:#e9eeff}button:focus-visible{outline:2px solid #4b59bd;outline-offset:2px}</style><button type="button" aria-haspopup="dialog">学舟助手</button>';
             registerAssistantUiHost(host);
             initAssistantControlFeedback(shadow);
             shadow.querySelector('button').onclick=event=>{

@@ -2,11 +2,11 @@
   <img src="assets/readme-banner-pencil.png" alt="黑白铅笔画：笑脸火柴人、学习通标志与打叉的水课，点缀小草和云朵" width="100%" />
 </p>
 
-> 感谢各位的真实使用与测评，推动工具不断优化！如果遇到题目未适配或其他 Bug，请及时[联系作者](https://github.com/LuoyeAutumn)或提交 [Issue](https://github.com/LuoyeAutumn/chaoxing-ai-assistant/issues)。
+> 感谢各位的真实使用与测评，推动工具不断优化！如果遇到题目未适配或其他 Bug，请及时[联系作者](https://github.com/LuoyeAutumn)或提交 [Issue](https://github.com/LuoyeAutumn/studyark/issues)。
 >
 > ⚠️本工具将继续长期维护。⚠️本工具不提供考试答题功能，仅提供作业答题。
 
-# <img src="assets/logo-runtime.png" alt="" width="40" height="40" /> 超星 Agent
+# <img src="assets/logo-runtime.png" alt="" width="40" height="40" /> 学舟助手
 
 免费的学习通网页辅助脚本，配合篡改猴（Tampermonkey）使用。
 
@@ -20,7 +20,7 @@
 
 脚本所需代码、字体映射和图标均已内置；模型调用仍使用你配置的 API。
 
-功能介绍与使用指南见 **[GitHub 仓库](https://github.com/LuoyeAutumn/chaoxing-ai-assistant)**。
+功能介绍与使用指南见 **[GitHub 仓库](https://github.com/LuoyeAutumn/studyark)**。
 
 ## 程序预览
 
@@ -28,16 +28,16 @@
 | :---: | :---: |
 | <img src="assets/screenshots/course-selection.png" alt="课程选择与任务进度" width="420" /> | <img src="assets/screenshots/study-queue.png" alt="待刷滚轮与当前章节" width="420" /> |
 
-更多截图请访问 **[GitHub 仓库](https://github.com/LuoyeAutumn/chaoxing-ai-assistant)**。
+更多截图请访问 **[GitHub 仓库](https://github.com/LuoyeAutumn/studyark)**。
 
 ## 安装与使用
 
 首次安装可查看 **[图文安装教程](docs/学习通脚本安装教程.md)**，包含篡改猴安装、允许用户脚本及助手安装步骤。
 
-<a href="https://github.com/LuoyeAutumn/chaoxing-ai-assistant/raw/HEAD/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js"><img src="assets/install-button.svg" alt="点击一键安装或更新超星 Agent" width="180" /></a>
+<a href="https://github.com/LuoyeAutumn/studyark/raw/HEAD/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js"><img src="assets/install-button.svg" alt="点击一键安装或更新学舟助手" width="180" /></a>
 
 1. 安装并启用 [篡改猴（Tampermonkey）](https://www.tampermonkey.net/)，点击上方链接确认安装或更新，然后刷新学习通页面。
-2. 打开「超星 Agent」，在「设置 → 模型设置」配置模型和自己的 API Key；图片题请选择支持图片的模型。
+2. 打开「学舟助手」，在「设置 → 模型设置」配置模型和自己的 API Key；图片题请选择支持图片的模型。
 3. 测验或作业使用「一键生成答案」，核对结果后保存或提交。
 4. 课程页面在「刷课设置」调整选项，再到「待刷列表」开始；多门课程从个人空间课程列表勾选后开始。
 
@@ -47,7 +47,7 @@
 
 ### 没有显示脚本窗口？
 
-如果安装后没有显示「超星 Agent」窗口，请按下图进入篡改猴扩展管理页，开启「允许运行用户脚本」，然后刷新学习通页面。
+如果安装后没有显示「学舟助手」窗口，请按下图进入篡改猴扩展管理页，开启「允许运行用户脚本」，然后刷新学习通页面。
 
 | ① 进入篡改猴管理页 | ② 开启「允许运行用户脚本」 |
 | :---: | :---: |
@@ -56,7 +56,7 @@
 
 ## 版本更新
 
-更新说明与完整脚本下载见 **[GitHub 发行版](https://github.com/LuoyeAutumn/chaoxing-ai-assistant/releases)**。
+更新说明与完整脚本下载见 **[GitHub 发行版](https://github.com/LuoyeAutumn/studyark/releases)**。
 
 ## 使用说明
 
@@ -77,8 +77,8 @@
 
 不同学校的学习通系统、页面和题型可能有所不同。如果你所在学校需要适配，欢迎贡献代码；也欢迎大家完善文档、反馈问题，一起完成更多学校的适配。
 
-- **贡献代码或文档**：Fork 本仓库，修改后提交 [Pull Request](https://github.com/LuoyeAutumn/chaoxing-ai-assistant/pulls)，说明适用场景、修改内容和验证情况。
-- **反馈问题或建议**：提交 [Issue](https://github.com/LuoyeAutumn/chaoxing-ai-assistant/issues)，附上脚本版本、页面类型、复现步骤及必要截图，截图请遮挡个人信息与 API Key。
+- **贡献代码或文档**：Fork 本仓库，修改后提交 [Pull Request](https://github.com/LuoyeAutumn/studyark/pulls)，说明适用场景、修改内容和验证情况。
+- **反馈问题或建议**：提交 [Issue](https://github.com/LuoyeAutumn/studyark/issues)，附上脚本版本、页面类型、复现步骤及必要截图，截图请遮挡个人信息与 API Key。
 
 提交前请阅读 [协作规则](AGENTS.md)，修改时保留已有功能和使用流程。
 

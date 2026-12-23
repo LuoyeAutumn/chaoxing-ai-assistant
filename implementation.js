@@ -46,7 +46,7 @@
             host.style.cssText = 'display:flex;justify-content:flex-end;width:100%;max-width:100%;box-sizing:border-box;margin:8px 0 12px;clear:both';
             registerAssistantUiHost(host);
             const shadow = host.attachShadow({ mode: 'open' });
-            shadow.innerHTML = `<style>button{font:14px/1.5 system-ui,sans-serif;border:0;border-radius:7px;min-height:34px;padding:6px 12px;background:#edf2ff;color:#355dcc;cursor:pointer}button+button{margin-left:8px}button:focus-visible{outline:2px solid #3268df;outline-offset:2px}</style><button type="button" id="settings" aria-expanded="false">学习通AI助手</button>`;
+            shadow.innerHTML = `<style>button{font:14px/1.5 system-ui,sans-serif;border:0;border-radius:7px;min-height:34px;padding:6px 12px;background:#edf2ff;color:#355dcc;cursor:pointer}button+button{margin-left:8px}button:focus-visible{outline:2px solid #3268df;outline-offset:2px}</style><button type="button" id="settings" aria-expanded="false">学舟助手</button>`;
             studyToolbarView = { host, shadow };
             // 只有统一助手入口；测验侧边“自动刷课”导航打开顶层课程面板，不执行课程动作。
             const showCoursePanel = event => {
@@ -103,7 +103,7 @@
             if (assistantInitializationFailures.has(stage)) return;
             assistantInitializationFailures.add(stage);
             const diagnostic=recordCxDiagnostic(error,{module:'system',operation:'initialize'});
-            console.error(`[学习通AI助手] 初始化失败：${stage}`,diagnostic);
+            console.error(`[学舟助手] 初始化失败：${stage}`,diagnostic);
         }
     }
     function startQuizObserver() {

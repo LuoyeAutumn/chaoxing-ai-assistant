@@ -1,10 +1,10 @@
 // ==UserScript==
-// @name         超星 Agent
+// @name         学舟助手
 // @namespace    local.chaoxing.quiz
-// @homepageURL  https://github.com/LuoyeAutumn/chaoxing-ai-assistant
+// @homepageURL  https://github.com/LuoyeAutumn/studyark
 // @icon         __ASSISTANT_ICON__
-// @updateURL    https://raw.githubusercontent.com/LuoyeAutumn/chaoxing-ai-assistant/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
-// @downloadURL  https://raw.githubusercontent.com/LuoyeAutumn/chaoxing-ai-assistant/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
+// @updateURL    https://raw.githubusercontent.com/LuoyeAutumn/studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
+// @downloadURL  https://raw.githubusercontent.com/LuoyeAutumn/studyark/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js
 // @version      1.34.5
 // @description  字体解密、后台播放优化、多平台 AI 分析与预填、课程自动学习
 // @match        *://*.chaoxing.com/*
@@ -761,7 +761,7 @@
     async function testExternalSearchConnection(configuration, {signal,guard}={}) {
         guard?.();
         if(!configuration?.url)throw new Error('外部搜索配置不完整，请先填写接口地址');
-        const request=externalSearchRequest(configuration,'超星 Agent 搜索测试');
+        const request=externalSearchRequest(configuration,'学舟助手 搜索测试');
         const limit=configuredRequestTimeout(30000);
         let payload;
         try {

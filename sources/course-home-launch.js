@@ -447,7 +447,7 @@
             // Native search floats right. The following float sits immediately to its left.
             host.style.cssText='float:right;display:inline-flex;align-items:center;height:36px;max-width:100%;box-sizing:border-box';
             const shadow=host.attachShadow({mode:'open'});
-            shadow.innerHTML='<style>button{font:13px/1.5 "Microsoft YaHei",sans-serif;border:0;border-radius:7px;height:36px;padding:6px 14px;background:#edf2ff;color:#355dcc;cursor:pointer;white-space:nowrap}button:focus-visible{outline:2px solid #3268df;outline-offset:2px}</style><button type="button" aria-haspopup="dialog">超星 Agent</button>';
+            shadow.innerHTML='<style>button{font:13px/1.5 "Microsoft YaHei",sans-serif;border:0;border-radius:7px;height:36px;padding:6px 14px;background:#edf2ff;color:#355dcc;cursor:pointer;white-space:nowrap}button:focus-visible{outline:2px solid #3268df;outline-offset:2px}</style><button type="button" aria-haspopup="dialog">学舟助手</button>';
             registerAssistantUiHost(host);
         }
         const button=host.shadowRoot.querySelector('button');

@@ -18,7 +18,7 @@ function fixture(type, url = 'https://mooc1.chaoxing.com/mycourse/studentstudy?c
     w.GM_setValue = () => {};
     w.GM_getResourceText = () => '{}';
     w.GM_xmlhttpRequest = request => {
-        if (request.method === 'GET' && request.anonymous === true && request.url.startsWith('https://raw.githubusercontent.com/LuoyeAutumn/chaoxing-ai-assistant/')) {
+        if (request.method === 'GET' && request.anonymous === true && request.url.startsWith('https://raw.githubusercontent.com/LuoyeAutumn/studyark/')) {
             updateRequests.push(request);queueMicrotask(()=>request.onload({status:200,responseText:source}));
         } else requests.push(request);
         return {abort(){request.onabort?.();}};
@@ -60,7 +60,7 @@ function fixture(type, url = 'https://mooc1.chaoxing.com/mycourse/studentstudy?c
             assert.equal(entry.style.paddingRight, '24px');
             assert.equal(d.getElementById('cx-ai-toolbar'), null);
             const button = entry.shadowRoot.getElementById('settings');
-            assert.equal(button.textContent, '超星 Agent');
+            assert.equal(button.textContent, '学舟助手');
             assert.equal(entry.shadowRoot.getElementById('course-controls'),null);
             button.click();
             const s = d.getElementById('cx-ai-study-root').shadowRoot;
